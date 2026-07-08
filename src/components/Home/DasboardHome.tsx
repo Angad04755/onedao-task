@@ -20,51 +20,81 @@ const icons = {
 
 const DashboardHome = () => {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
 
-      {/* Statistics Cards */}
+      {/* Top Section */}
 
-      <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {Statistics.map((item) => {
-          const Icon = icons[item.icon];
+      <div className="grid grid-cols-12 gap-6">
 
-          return (
-            <StatCard
-              key={item.id}
-              title={item.title}
-              value={item.value}
-              percentage={item.percentage}
-              color={item.color}
-              Icon={Icon}
-            />
-          );
-        })}
-      </section>
+        {/* Left Side */}
 
-      {/* Chart + Drivers */}
+        <div className="col-span-8 space-y-6">
 
-      <section className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          {/* Stats */}
 
-        <div className="xl:col-span-2">
+          <div className="grid grid-cols-3 gap-5">
+
+            {Statistics.map((item) => {
+              const Icon = icons[item.icon];
+
+              return (
+                <StatCard
+                  key={item.id}
+                  title={item.title}
+                  value={item.value}
+                  percentage={item.percentage}
+                  color={item.color}
+                  Icon={Icon}
+                />
+              );
+            })}
+
+          </div>
+
+          {/* Chart */}
+
           <StatisticsChart />
+
         </div>
 
-        <div className="space-y-4">
-          {Drivers.map((driver) => (
-            <DriverCard
-              key={driver.id}
-              {...driver}
-            />
-          ))}
+        {/* Right Side */}
+
+        <div className="col-span-4">
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+
+            <div className="mb-5 flex items-center justify-between">
+
+              <h2 className="text-xl font-bold">
+                Top Drivers
+              </h2>
+
+              <button className="text-indigo-600">
+                View All
+              </button>
+
+            </div>
+
+            <div className="space-y-4">
+
+              {Drivers.map((driver) => (
+                <DriverCard
+                  key={driver.id}
+                  {...driver}
+                />
+              ))}
+
+            </div>
+
+          </div>
+
         </div>
 
-      </section>
+      </div>
 
       {/* Orders */}
 
-      <section>
-        <OrdersTable />
-      </section>
+      <OrdersTable />
 
     </div>
   );

@@ -10,7 +10,7 @@ import {
 
 const Sidebar = () => {
   return (
-    <aside className="sticky top-0 h-screen w-72 shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col justify-between">
+    <aside className="sticky top-0 left-0 h-[100vh] w-72 shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col justify-between">
 
       {/* Logo */}
       <div>

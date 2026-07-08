@@ -36,13 +36,4 @@ export const Drivers: Driver[] = [
     phone: "+1 (555) 765-1234",
     rating: 4.7,
   },
-  {
-    id: 4,
-    name: "Sophia Brown",
-    avatar: "https://i.pravatar.cc/150?img=24",
-    deliveries: 198,
-    earnings: "$2,760",
-    phone: "+1 (555) 444-9876",
-    rating: 4.6,
-  },
 ];
