@@ -7,10 +7,13 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Sidebar = () => {
+  const location = useLocation();
+  const navigate  = useNavigate();
   return (
-    <aside className="sticky top-0 left-0 h-[100vh] w-72 shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col justify-between">
+    <aside className={`${location.pathname === "/login" ? "hidden" : "block"} sticky top-0 left-0 h-[100vh] w-72 shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col justify-between`}>
 
       {/* Logo */}
       <div>
@@ -87,7 +90,7 @@ const Sidebar = () => {
           <li>
             <button className="flex w-full items-center gap-4 rounded-xl px-5 py-4 text-red-400 transition hover:bg-red-500/10 hover:text-red-300">
               <LogOut size={20} />
-              <span className="font-medium">Logout</span>
+              <span className="font-medium" onClick={() => navigate("/login")}>Logout</span>
             </button>
           </li>
 

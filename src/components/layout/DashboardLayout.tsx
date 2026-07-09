@@ -1,7 +1,6 @@
 import { type ReactNode } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
-
 interface Props {
   children: ReactNode;
 }

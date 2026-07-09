@@ -4,10 +4,11 @@ import {
   Search,
   ChevronDown,
 } from "lucide-react";
-
+import { useLocation } from "react-router-dom";
 const Navbar = () => {
+  const location = useLocation();
   return (
-    <header className="sticky top-0 bg-gray-800 px-10 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <header className={`${location.pathname === "/login" ? "hidden" : "block"} sticky top-0 bg-gray-800 px-10 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6`}>
 
       {/* Left Section */}
       <div>
