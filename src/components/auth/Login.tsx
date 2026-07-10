@@ -19,34 +19,37 @@ const Login = ({ OpenRegister }: LoginProps) => {
   });
 
   const handleLogin = () => {
+    // Login API
+
     navigate("/");
   };
 
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full">
 
-      <h1 className="mb-2 text-2xl font-semibold text-center text-gray-900">
+      <h1 className="text-2xl text-center font-semibold text-gray-900">
         Log In to Admin Panel
       </h1>
 
-      <p className="mb-8 text-sm text-center text-gray-500">
+      <p className="mt-2  text-center text-sm text-gray-500">
         Enter your email id and password below
       </p>
 
       <form
         onSubmit={handleSubmit(handleLogin)}
-        className="space-y-5"
+        className="mt-8 space-y-5"
       >
+
         <div>
-          <label className="mb-2 block text-xs font-semibold text-gray-700">
-            EMAIL ID
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Email
           </label>
 
           <input
-            type="email"
             {...register("email")}
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-black"
+            type="email"
             placeholder="Enter your email"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
           />
 
           {errors.email && (
@@ -57,15 +60,15 @@ const Login = ({ OpenRegister }: LoginProps) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold text-gray-700">
-            PASSWORD
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Password
           </label>
 
           <input
-            type="password"
             {...register("password")}
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-black"
+            type="password"
             placeholder="Enter your password"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
           />
 
           {errors.password && (
@@ -77,17 +80,18 @@ const Login = ({ OpenRegister }: LoginProps) => {
 
         <button
           type="submit"
-          className="mt-3 w-full rounded-lg bg-black py-3 font-semibold text-white transition hover:bg-gray-800"
+          className="w-full rounded-lg bg-black py-3 font-medium text-white hover:bg-gray-900"
         >
-          Log In
+          Login
         </button>
+
       </form>
 
-      <p className="mt-3 text-center text-sm text-gray-500">
+      <p className="mt-6 text-center text-sm text-gray-500">
         Don't have an account?{" "}
         <span
           onClick={OpenRegister}
-          className="cursor-pointer font-semibold text-black hover:underline"
+          className="cursor-pointer font-semibold text-gray-800 hover:underline"
         >
           Register
         </span>

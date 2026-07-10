@@ -1,15 +1,17 @@
+import { type RegisterFormData, RegiterSchema } from "../schemas/RegisterSchema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  RegiterSchema,
-  type RegisterFormData,
-} from "../schemas/RegisterSchema";
 
 interface RegisterProps {
   OpenLogin: () => void;
+  OpenOtp: () => void;
 }
 
-const Register = ({ OpenLogin }: RegisterProps) => {
+const Register = ({
+  OpenLogin,
+  OpenOtp,
+}: RegisterProps) => {
+
   const {
     register,
     handleSubmit,
@@ -18,35 +20,36 @@ const Register = ({ OpenLogin }: RegisterProps) => {
     resolver: zodResolver(RegiterSchema),
   });
 
-  const handleRegister = (data: RegisterFormData) => {
-    console.log(data);
+  const handleRegister = () => {
+    // Register API
+
+    OpenOtp();
   };
 
   return (
-    <div className="w-full max-w-sm overflow-auto">
+    <div className="w-full">
 
-      <h1 className="text-2xl font-semibold text-center text-gray-900">
+      <h1 className="text-2xl text-center font-semibold text-gray-900">
         Register to Admin Panel
       </h1>
 
-      <p className="mb-3 text-sm text-center text-gray-500">
+      <p className="mt-2 text-center text-sm text-gray-500">
         Enter your phone number and password below
       </p>
 
       <form
         onSubmit={handleSubmit(handleRegister)}
-        className="space-y-5"
+        className="mt-8 space-y-5"
       >
-        {/* Email */}
 
         <div>
-          <label className="mb-3 block text-xs font-semibold text-gray-700">
-            EMAIL ID
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Email
           </label>
 
           <input
-            type="email"
             {...register("email")}
+            type="email"
             placeholder="Enter your email"
             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
           />
@@ -58,16 +61,14 @@ const Register = ({ OpenLogin }: RegisterProps) => {
           )}
         </div>
 
-        {/* Password */}
-
         <div>
-          <label className="mb-2 block text-xs font-semibold text-gray-700">
-            PASSWORD
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Password
           </label>
 
           <input
-            type="password"
             {...register("password")}
+            type="password"
             placeholder="Enter your password"
             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
           />
@@ -79,17 +80,15 @@ const Register = ({ OpenLogin }: RegisterProps) => {
           )}
         </div>
 
-        {/* Confirm Password */}
-
         <div>
-          <label className="mb-2 block text-xs font-semibold text-gray-700">
-            CONFIRM PASSWORD
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Confirm Password
           </label>
 
           <input
-            type="password"
             {...register("confirm_password")}
-            placeholder="Re-enter password"
+            type="password"
+            placeholder="Confirm your password"
             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
           />
 
@@ -102,17 +101,18 @@ const Register = ({ OpenLogin }: RegisterProps) => {
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-black py-3 font-semibold text-white transition hover:bg-gray-800"
+          className="w-full rounded-lg bg-black py-3 font-medium text-white hover:bg-gray-900"
         >
           Register
         </button>
+
       </form>
 
-      <p className="mt-3 text-center text-sm text-gray-500">
+      <p className="mt-6 text-center text-sm text-gray-500">
         Already have an account?{" "}
         <span
           onClick={OpenLogin}
-          className="cursor-pointer font-semibold text-black hover:underline"
+          className="cursor-pointer font-semibold text-gray-800 hover:underline"
         >
           Login
         </span>

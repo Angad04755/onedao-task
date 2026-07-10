@@ -38,7 +38,7 @@ const Sidebar = () => {
           <ul className="space-y-2">
 
             <li>
-              <button className="flex w-full items-center gap-4 rounded-xl bg-indigo-600 px-5 py-4 text-white shadow-lg transition">
+              <button className="flex w-full items-center gap-4 rounded-xl bg-white px-5 py-4 text-indigo-600 shadow-lg transition">
                 <LayoutDashboard size={20} />
                 <span className="font-medium">Dashboard</span>
               </button>
