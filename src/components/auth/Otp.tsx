@@ -9,23 +9,28 @@ const Otp = ({ OpenLogin }: OtpProps) => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const handleChange = (value: string, index: number) => {
-
     const newOtp = [...otp];
     newOtp[index] = value;
     setOtp(newOtp);
 
     if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus();
+      const nextInput = inputRefs.current[index + 1];
+      if (nextInput) {
+        nextInput.focus();
+      }
     }
   };
 
   const handleKeyDown = (
-    e: any,
+    e: React.KeyboardEvent<HTMLInputElement>,
     index: number
   ) => {
     if (e.key === "Backspace") {
       if (!otp[index] && index > 0) {
-        inputRefs.current[index - 1]?.focus();
+        const prevInput = inputRefs.current[index - 1];
+        if (prevInput) {
+          prevInput.focus();
+        }
       }
     }
   };
@@ -37,7 +42,6 @@ const Otp = ({ OpenLogin }: OtpProps) => {
 
   return (
     <div className="w-full max-w-sm">
-
       <h1 className="text-4xl font-bold text-gray-900">
         Verify your email
       </h1>
@@ -47,7 +51,6 @@ const Otp = ({ OpenLogin }: OtpProps) => {
       </p>
 
       <div className="mt-8 flex justify-between">
-
         {otp.map((digit, index) => (
           <input
             key={index}
@@ -58,36 +61,16 @@ const Otp = ({ OpenLogin }: OtpProps) => {
             type="text"
             inputMode="numeric"
             maxLength={1}
-            onChange={(e) =>
-              handleChange(e.target.value, index)
-            }
-            onKeyDown={(e) =>
-              handleKeyDown(e, index)
-            }
-            className="
-              h-11
-              w-11
-              rounded-md
-              border
-              border-gray-300
-              text-center
-              text-lg
-              font-semibold
-              outline-none
-              transition-all
-              duration-200
-              focus:border-orange-500
-              focus:ring-1
-              focus:ring-orange-500
-            "
+            onChange={(e) => handleChange(e.target.value, index)}
+            onKeyDown={(e) => handleKeyDown(e, index)}
+            className="h-11 w-11 rounded-md border border-gray-300 text-center text-lg font-semibold outline-none transition-all duration-200 focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
           />
         ))}
-
       </div>
 
       <button
         onClick={handleVerify}
-        className="mt-8 w-full rounded-lg bg-black py-3 text-white font-medium hover:bg-gray-900 transition"
+        className="mt-8 w-full rounded-lg bg-black py-3 font-medium text-white transition hover:bg-gray-900"
       >
         Proceed
       </button>
@@ -101,7 +84,6 @@ const Otp = ({ OpenLogin }: OtpProps) => {
           Back to Login
         </span>
       </p>
-
     </div>
   );
 };
