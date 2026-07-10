@@ -6,7 +6,7 @@ interface OtpProps {
 
 const Otp = ({ OpenLogin }: OtpProps) => {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const inputRefs = useRef([]);
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const handleChange = (value: string, index: number) => {
 
@@ -25,7 +25,7 @@ const Otp = ({ OpenLogin }: OtpProps) => {
   ) => {
     if (e.key === "Backspace") {
       if (!otp[index] && index > 0) {
-        inputRefs.current[index - 1].focus();
+        inputRefs.current[index - 1]?.focus();
       }
     }
   };
