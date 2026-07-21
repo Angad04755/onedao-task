@@ -9,9 +9,8 @@ const Otp = ({ OpenLogin }: OtpProps) => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const handleChange = (value: string, index: number) => {
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
+    otp[index] = value;
+    setOtp([...otp]);
 
     if (value && index < 5) {
       const nextInput = inputRefs.current[index + 1];
